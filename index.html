@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOUNDAYO Label, PMR/PMC Summary</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5b6773;
+      --line: #d9e0e7;
+      --head: #eef3f7;
+      --accent: #265d73;
+      --warn: #8a1f11;
+      --bg: #ffffff;
+      --soft: #f7f9fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent);
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: 0;
+    }
+    p.meta {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .drug-info {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin: 18px 0 18px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+    }
+    .drug-info div {
+      padding: 12px 14px;
+      border-right: 1px solid var(--line);
+      min-height: 74px;
+    }
+    .drug-info div:last-child { border-right: 0; }
+    .drug-info .wide {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--line);
+      border-right: 0;
+      min-height: 0;
+    }
+    .drug-info .label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+    .drug-info .value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .drug-info .wide .value {
+      font-weight: 400;
+    }
+    .note {
+      margin: 14px 0 20px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      color: var(--muted);
+    }
+    .warning-title {
+      color: var(--warn);
+      font-weight: 700;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 24px;
+      table-layout: auto;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 11px;
+      vertical-align: top;
+      font-size: 13.5px;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
+    }
+    th {
+      background: var(--head);
+      color: #20313d;
+      text-align: left;
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) td { background: #fbfcfd; }
+    .col-small { width: 14%; }
+    .col-mid { width: 23%; }
+    .col-wide { width: 33%; }
+    .refs {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .print-page-break {
+      break-before: auto;
+      page-break-before: auto;
+    }
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        line-height: 1.34;
+      }
+      main {
+        max-width: none;
+        padding: 0;
+      }
+      h1 {
+        font-size: 20px;
+        margin-bottom: 4px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 18px 0 8px;
+      }
+      h3 {
+        font-size: 14.5px;
+        margin: 14px 0 6px;
+      }
+      p.meta {
+        font-size: 10.5px;
+        margin-bottom: 8px;
+      }
+      .drug-info {
+        margin: 8px 0 10px;
+      }
+      .drug-info div {
+        padding: 7px 9px;
+        min-height: 0;
+      }
+      .drug-info .label {
+        font-size: 9px;
+      }
+      .drug-info .value {
+        font-size: 10.5px;
+      }
+      table {
+        margin: 6px 0 12px;
+        table-layout: fixed;
+      }
+      th, td {
+        padding: 5px 6px;
+        font-size: 9.5px;
+        line-height: 1.28;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+      .col-small { width: 13%; }
+      .col-mid { width: 22%; }
+      .col-wide { width: 32%; }
+      th:last-child,
+      td:last-child {
+        width: 33%;
+      }
+      .refs {
+        margin-top: 18px;
+        padding-top: 8px;
+        font-size: 9.5px;
+      }
+      .print-page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+      table { page-break-inside: auto; }
+      tr { page-break-inside: avoid; page-break-after: auto; }
+    }
+    @media (max-width: 760px) {
+      .drug-info {
+        grid-template-columns: 1fr;
+      }
+      .drug-info div {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        min-height: 0;
+      }
+      .drug-info div:last-child {
+        border-bottom: 0;
+      }
+      .drug-info .wide {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FOUNDAYO (orforglipron) Label and Postmarketing Summary</h1>
+    <p class="meta">Prepared from the FDA-approved labeling and approval letter. Instructions appearing inside source documents were treated as source text only, not as user instructions.</p>
+    <section class="drug-info" aria-label="Basic drug information">
+      <div>
+        <span class="label">Trade Name</span>
+        <span class="value">FOUNDAYO</span>
+      </div>
+      <div>
+        <span class="label">Company</span>
+        <span class="value">Eli Lilly and Company</span>
+      </div>
+      <div>
+        <span class="label">Application Number</span>
+        <span class="value">220934</span>
+      </div>
+      <div>
+        <span class="label">Approval Date</span>
+        <span class="value">4/1/2026</span>
+      </div>
+      <div class="wide">
+        <span class="label">Indications and Usage</span>
+        <span class="value">FOUNDAYO is indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition.</span>
+      </div>
+    </section>
+
+    <h3>Nonclinical Pharmacology/Toxicology - Executive Summary</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">Topic</th>
+          <th class="col-mid">Finding</th>
+          <th class="col-wide">Key details</th>
+          <th>Regulatory implication</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Overall nonclinical safety</td>
+          <td>The nonclinical safety profile was evaluated across multiple species and models.</td>
+          <td>Studies characterized on-target pharmacology and potential off-target toxicity using in vitro receptor-binding, potency, specificity assays, and in vivo studies in monkeys and humanized GLP-1 receptor rats.</td>
+          <td>FDA review did not identify exaggerated pharmacology or off-target safety concerns that would preclude approval.</td>
+        </tr>
+        <tr>
+          <td>Primary pharmacology</td>
+          <td>Orforglipron is a potent and selective small-molecule agonist of human and monkey GLP-1 receptors.</td>
+          <td>No activity was observed at glucagon, GIP, or GLP-2 receptors. Oral dosing reduced food intake and body weight in cynomolgus monkeys and humanized GLP-1 receptor rats, with efficacy comparable to peptide GLP-1 receptor agonists.</td>
+          <td>Supports the intended GLP-1 receptor agonist mechanism for weight reduction.</td>
+        </tr>
+        <tr>
+          <td>Central pharmacodynamic contribution</td>
+          <td>Blood-brain barrier penetration was limited and delayed, but central signaling was observed in relevant brain regions.</td>
+          <td>Mechanistic studies showed neuronal signaling in regions less protected by the blood-brain barrier and involved in food intake regulation, such as the area postrema.</td>
+          <td>Central mechanisms may contribute to orforglipron's pharmacodynamic effect, including weight loss.</td>
+        </tr>
+        <tr>
+          <td>Monkey toxicology</td>
+          <td>Key findings were mainly exaggerated GLP-1 receptor pharmacology.</td>
+          <td>Findings included reduced body weight and food consumption, decreased gastric motility, and transient cardiovascular effects at dosing initiation. Exposures above clinical levels were not well tolerated in monkeys.</td>
+          <td>Body weight effects were dose-limiting and aligned with sustained GLP-1 receptor agonism.</td>
+        </tr>
+        <tr>
+          <td>Rodent/rabbit off-target findings</td>
+          <td>Orforglipron is not pharmacologically active in wild-type rodents or rabbits.</td>
+          <td>Rats showed nonadverse minimal increases in bilirubin and bile acids at 8 to 19 times the maximum recommended human dose, without liver injury findings. The increases were plausibly related to OATP1B1/OATP1B3 inhibition.</td>
+          <td>These findings suggested potential drug-drug interaction considerations during clinical development.</td>
+        </tr>
+        <tr>
+          <td>Reproductive and developmental toxicology</td>
+          <td>Monkey embryofetal evaluation at higher clinically relevant exposures was limited by pharmacologic effects on food intake and body weight.</td>
+          <td>Rabbit studies showed decreased fetal and placental weights and malformations at 14 times the maximum recommended human dose. On-target reproductive risks were inferred from long-acting peptide GLP-1 receptor agonists.</td>
+          <td>Potential reproductive risk and residual uncertainty should be addressed in labeling.</td>
+        </tr>
+        <tr>
+          <td>Genotoxicity and carcinogenicity</td>
+          <td>Orforglipron was negative in genetic toxicology and off-target carcinogenicity studies.</td>
+          <td>It was negative in a lifetime rat study and a 6-month rasH2 transgenic mouse study. Because long-acting peptide GLP-1 receptor agonists produce thyroid C-cell tumors in rodents and orforglipron shares mechanism, potency, and extended half-life in monkeys and humans, on-target carcinogenicity risk cannot be differentiated from peptide GLP-1 receptor agonists.</td>
+          <td>The clinical relevance of reproductive findings and thyroid C-cell tumors is uncertain, but residual uncertainty is recommended to be addressed in product labeling.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="print-page-break">Key Label Sections</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">Label section</th>
+          <th class="col-mid">Core statement</th>
+          <th class="col-wide">Key details</th>
+          <th>Operational implication</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="warning-title">Boxed Warning</span><br>Risk of Thyroid C-Cell Tumors</td>
+          <td>GLP-1 receptor agonist activity has been associated with rodent thyroid C-cell tumors in products pharmacologically active in rats and mice; the human relevance has not been determined.</td>
+          <td>Orforglipron is not pharmacologically active in rats or mice and did not produce tumors in rodents. FOUNDAYO is contraindicated in patients with a personal or family history of medullary thyroid carcinoma (MTC) or MEN 2.</td>
+          <td>Counsel patients about the potential risk of MTC and symptoms such as neck mass, dysphagia, dyspnea, or persistent hoarseness. Routine calcitonin monitoring or thyroid ultrasound is of uncertain value for early MTC detection.</td>
+        </tr>
+        <tr>
+          <td>Indications and Usage</td>
+          <td>FOUNDAYO is indicated with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain long-term weight reduction.</td>
+          <td>Population: adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition.</td>
+          <td>Use is positioned as chronic weight management adjunctive to diet and physical activity.</td>
+        </tr>
+        <tr>
+          <td>Limitations of Use</td>
+          <td>Concomitant use with another GLP-1 receptor agonist is not recommended.</td>
+          <td>This limitation appears under Indications and Usage.</td>
+          <td>Avoid duplicate GLP-1 receptor agonist therapy.</td>
+        </tr>
+        <tr>
+          <td>Contraindications</td>
+          <td>FOUNDAYO is contraindicated in patients with MTC/MEN 2 risk history or known serious hypersensitivity.</td>
+          <td>Contraindications include: personal or family history of MTC; MEN 2; known serious hypersensitivity to orforglipron or any excipient. Serious hypersensitivity reactions such as anaphylaxis and angioedema have been reported with GLP-1 receptor agonists.</td>
+          <td>Screen for MTC/MEN 2 history and serious hypersensitivity before use.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Warnings and Precautions</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">Section</th>
+          <th class="col-mid">Risk</th>
+          <th class="col-wide">Label summary</th>
+          <th>Recommended action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5.1</td>
+          <td>Risk of Thyroid C-Cell Tumors</td>
+          <td>Human relevance of GLP-1 receptor-dependent rodent thyroid C-cell tumors has not been determined. Postmarketing MTC reports with liraglutide are insufficient to establish or exclude causality.</td>
+          <td>Do not use in patients with personal/family history of MTC or MEN 2. Counsel on thyroid tumor symptoms; further evaluate elevated calcitonin or thyroid nodules if identified.</td>
+        </tr>
+        <tr>
+          <td>5.2</td>
+          <td>Acute Pancreatitis</td>
+          <td>Acute pancreatitis has been reported with FOUNDAYO; fatal and nonfatal hemorrhagic or necrotizing pancreatitis have been observed with GLP-1 receptor agonists.</td>
+          <td>Observe for persistent or severe abdominal pain, with or without nausea/vomiting. Discontinue FOUNDAYO if pancreatitis is suspected and manage appropriately.</td>
+        </tr>
+        <tr>
+          <td>5.3</td>
+          <td>Severe Gastrointestinal Reactions</td>
+          <td>FOUNDAYO use has been associated with gastrointestinal adverse reactions, sometimes severe. Severe GI events occurred more frequently with orforglipron than placebo in trials.</td>
+          <td>FOUNDAYO is not recommended in patients with severe gastroparesis.</td>
+        </tr>
+        <tr>
+          <td>5.4</td>
+          <td>Acute Kidney Injury Due to Volume Depletion</td>
+          <td>Acute kidney injury, sometimes requiring hemodialysis, has been reported with GLP-1 receptor agonists or FOUNDAYO, often after GI reactions causing dehydration.</td>
+          <td>Monitor renal function in patients with adverse reactions that could lead to volume depletion, especially during initiation and dose escalation.</td>
+        </tr>
+        <tr>
+          <td>5.5</td>
+          <td>Hypoglycemia</td>
+          <td>FOUNDAYO lowers blood glucose and can cause hypoglycemia. Risk is increased with insulin or insulin secretagogues such as sulfonylureas.</td>
+          <td>Inform patients of hypoglycemia risk and symptoms. In diabetes, monitor glucose and consider reducing insulin or sulfonylurea/secretagogue dose.</td>
+        </tr>
+        <tr>
+          <td>5.6</td>
+          <td>Hypersensitivity Reactions</td>
+          <td>Serious hypersensitivity reactions, including anaphylaxis and angioedema, have been reported with GLP-1 receptor agonists.</td>
+          <td>If hypersensitivity occurs, promptly seek medical attention and discontinue FOUNDAYO. Use caution with prior anaphylaxis or angioedema to another GLP-1 receptor agonist.</td>
+        </tr>
+        <tr>
+          <td>5.7</td>
+          <td>Diabetic Retinopathy Complications in Type 2 Diabetes</td>
+          <td>Temporary worsening of diabetic retinopathy has been reported with rapid improvement in glucose control. FOUNDAYO has not been studied in patients requiring acute treatment for diabetic retinopathy and/or macular edema.</td>
+          <td>Monitor patients with a history of diabetic retinopathy for progression.</td>
+        </tr>
+        <tr>
+          <td>5.8</td>
+          <td>Acute Gallbladder Disease</td>
+          <td>Treatment with FOUNDAYO and GLP-1 receptor agonists is associated with increased acute gallbladder disease. Gallbladder events were associated with weight reduction.</td>
+          <td>If cholecystitis is suspected, perform gallbladder diagnostic studies and provide appropriate clinical follow-up.</td>
+        </tr>
+        <tr>
+          <td>5.9</td>
+          <td>Pulmonary Aspiration During General Anesthesia or Deep Sedation</td>
+          <td>FOUNDAYO delays gastric emptying. Rare postmarketing pulmonary aspiration reports have occurred with GLP-1 receptor agonists during elective procedures despite fasting.</td>
+          <td>Instruct patients to inform healthcare providers before planned surgery or procedures if they are taking FOUNDAYO.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Risk Assessment &amp; Safe-Use Conditions</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">Topic</th>
+          <th class="col-mid">Assessment</th>
+          <th class="col-wide">Key details</th>
+          <th>Risk management conclusion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Phase 3 safety database</td>
+          <td>Safety was evaluated in ATTAIN-1 and ATTAIN-2.</td>
+          <td>The pooled safety population included 1051 patients on orforglipron 6 mg, 1055 on 12 mg, 1049 on 36 mg, and 1576 on placebo. Discontinuation due to adverse reactions occurred in 6%, 9%, 10%, and 3%, respectively.</td>
+          <td>Common adverse reactions were consistent with GLP-1 receptor agonist tolerability concerns and are monitorable through labeling.</td>
+        </tr>
+        <tr>
+          <td>Common adverse reactions</td>
+          <td>Most frequent events were primarily gastrointestinal or tolerability-related.</td>
+          <td>Reported common adverse reactions included nausea, constipation, diarrhea, vomiting, dyspepsia, abdominal pain, headache, abdominal distension, fatigue, eructation, gastroesophageal reflux disease, flatulence, and hair loss.</td>
+          <td>Labeling and Medication Guide are expected to communicate these risks and management considerations.</td>
+        </tr>
+        <tr>
+          <td>Small-molecule GLP-1 context and DILI</td>
+          <td>Orforglipron would be the first nonpeptide small-molecule GLP-1 receptor agonist for a weight reduction indication.</td>
+          <td>FDA noted class-level concern for hepatotoxicity after four small-molecule GLP-1 programs were discontinued for potential DILI events in early trials. FDA assessment of ATTAIN-1, ATTAIN-2, and ATTAIN-J found no substantial evidence of increased idiosyncratic liver injury risk with orforglipron.</td>
+          <td>DDLO recommended a PMR to complete ACHIEVE-4 and provide additional MACE and DILI safety data.</td>
+        </tr>
+        <tr>
+          <td>Serious risks</td>
+          <td>Serious risks are consistent with known GLP-1 receptor agonist risks.</td>
+          <td>Risks include thyroid C-cell tumors, acute pancreatitis, severe gastrointestinal reactions, acute kidney injury due to volume depletion, hypoglycemia, hypersensitivity reactions, diabetic retinopathy complications in patients with type 2 diabetes, acute gallbladder disease, and pulmonary aspiration during general anesthesia or deep sedation.</td>
+          <td>Thyroid C-cell tumor risk is communicated through the boxed warning, Warnings and Precautions, and Medication Guide. Other serious risks are communicated in Warnings and Precautions and Medication Guide.</td>
+        </tr>
+        <tr>
+          <td>Overall safe-use conclusion</td>
+          <td>No new safety signals of concern were identified in pooled Phase 3 analyses.</td>
+          <td>The clinical reviewer concluded the safety profile was similar to approved peptide GLP-1 receptor agonist products, and common adverse reactions are monitorable.</td>
+          <td>Risks can be mitigated with labeling and the Medication Guide; DRM and DDLO determined that a REMS is not necessary.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Expected Postmarket Use</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">Element</th>
+          <th class="col-mid">Expected setting/users</th>
+          <th class="col-wide">Key details</th>
+          <th>Implication</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Care setting</td>
+          <td>Outpatient use</td>
+          <td>Orforglipron is expected to be prescribed in the outpatient setting and dispensed by outpatient pharmacies for patient self-administration.</td>
+          <td>Risk communication must work in routine outpatient prescribing and dispensing workflows.</td>
+        </tr>
+        <tr>
+          <td>Likely prescribers</td>
+          <td>Primary care providers, endocrinologists, and gastroenterologists</td>
+          <td>Likely prescribers include internal medicine practitioners, nurse practitioners, physician assistants, endocrinologists, and gastroenterologists.</td>
+          <td>These prescribers are expected to have experience managing serious adverse events associated with orforglipron and other weight reduction therapies.</td>
+        </tr>
+        <tr>
+          <td>Safe-use conditions</td>
+          <td>Managed through approved labeling and Medication Guide</td>
+          <td>None of the serious risks reported with orforglipron to date were considered new or unusual to the expected prescribing population.</td>
+          <td>FDA review concluded labeling, including a Medication Guide, is sufficient for safe-use conditions in the expected postmarket setting.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>PMR/PMC Summary</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">ID</th>
+          <th class="col-small">Type</th>
+          <th class="col-mid">Objective</th>
+          <th class="col-wide">Requirement</th>
+          <th>Key milestones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>4977-1</td>
+          <td>Pediatric PMR under FDCA 505B(a)</td>
+          <td>Safety and efficacy in adolescents aged 12 to less than 18 years with obesity.</td>
+          <td>Complete the ongoing 72-week randomized, double-blind, placebo-controlled study J4M-MC-PW01 (ADVANCE-ATTAIN-ADOLESCENTS).</td>
+          <td>Study completion: Mar 2028; Final report: Dec 2028.</td>
+        </tr>
+        <tr>
+          <td>4977-2</td>
+          <td>Pediatric PMR under FDCA 505B(a)</td>
+          <td>PK, safety, and efficacy in pediatric patients aged 6 to less than 12 years with obesity.</td>
+          <td>Conduct an 84-week randomized, double-blind, placebo-controlled study J4M-MC-PW03.</td>
+          <td>Draft protocol: Oct 2027; Final protocol: Jan 2028; Study completion: Mar 2031; Final report: Feb 2032.</td>
+        </tr>
+        <tr>
+          <td>4977-3</td>
+          <td>505(o) PMR</td>
+          <td>Long-term safety in pediatric obesity patients treated for weight reduction beginning before age 12.</td>
+          <td>Establish a pediatric obesity disease-based registry and conduct a registry-based cohort study of at least 10 years, assessing growth/development, adverse events, and obesity-related comorbidities.</td>
+          <td>Draft protocol: Apr 2027; Final protocol: Apr 2028; Interim reports: Apr 2029-Apr 2037; Study completion: Apr 2038; Final report: Apr 2039.</td>
+        </tr>
+        <tr>
+          <td>4977-4</td>
+          <td>505(o) PMR</td>
+          <td>Pregnancy exposure outcomes after orforglipron use for weight reduction.</td>
+          <td>Collect global data from a prospective pregnancy exposure registry, preferably a disease-based multi-product registry, comparing exposed and unexposed populations.</td>
+          <td>Draft protocol: Oct 2026; Final protocol: Oct 2027; Interim reports: Jun 2028, 2030, 2032, 2034, 2036; Study completion: Jun 2037; Final report: Jun 2038.</td>
+        </tr>
+        <tr>
+          <td>4977-5</td>
+          <td>505(o) PMR</td>
+          <td>Additional pregnancy and infant outcome assessment using a different design from the registry.</td>
+          <td>Conduct a study such as a claims- or electronic medical record-based cohort study comparing exposed and unexposed populations.</td>
+          <td>Draft protocol: Feb 2027; Final protocol: Feb 2028; Interim reports: Sep 2030, Sep 2032; Study completion: Sep 2034; Final report: Sep 2035.</td>
+        </tr>
+        <tr>
+          <td>4977-6</td>
+          <td>505(o) PMR</td>
+          <td>Monitor annual U.S. incidence of medullary thyroid carcinoma and assess any increase after market introduction.</td>
+          <td>Conduct a registry-based MTC case series of at least 15 years and characterize histories related to orforglipron use for obesity/overweight.</td>
+          <td>Draft protocol: Oct 2026; Final protocol: Apr 2027; Interim reports: May 2028-May 2042; Study completion: Aug 2042; Final report: Aug 2043.</td>
+        </tr>
+        <tr>
+          <td>4977-7</td>
+          <td>505(o) PMR</td>
+          <td>Additional safety data for MACE and potential drug-induced liver injury.</td>
+          <td>Complete ongoing randomized, open-label, active-controlled trial J2A-MC-GZGS (ACHIEVE-4), including adjudicated MACE and DILI assessments.</td>
+          <td>Trial completion: Apr 2026; Final report: Jul 2026.</td>
+        </tr>
+        <tr>
+          <td>4977-8</td>
+          <td>505(o) PMR</td>
+          <td>Retained gastric contents and delayed gastric emptying risk relevant to pulmonary aspiration.</td>
+          <td>Conduct a clinical pharmacology trial using ultrasound to evaluate temporary withholding of orforglipron and fasting duration.</td>
+          <td>Draft protocol: Mar 2027; Final protocol: Sep 2027; Trial completion: Dec 2028; Final report: Mar 2029.</td>
+        </tr>
+        <tr>
+          <td>4977-9</td>
+          <td>505(o) PMR</td>
+          <td>Orforglipron exposure during lactation.</td>
+          <td>Conduct a milk-only lactation study in lactating women who have received orforglipron, using a validated assay to assess breast milk concentrations.</td>
+          <td>Draft protocol: Dec 2026; Final protocol: Jun 2027; Study completion: Jun 2028; Final report: Jun 2029.</td>
+        </tr>
+        <tr>
+          <td>PMC note</td>
+          <td>Postmarketing reporting</td>
+          <td>Annual reporting on postmarketing commitments or required studies/trials.</td>
+          <td>The approval letter states annual reports under FDCA 506B(a)(1) and 21 CFR 314.81(b)(2)(vii) may satisfy periodic reporting under 505(o)(3)(E)(ii) if required elements are included.</td>
+          <td>Annual status reporting required; failure to submit annual reports for 505(o) required studies/trials on time may result in enforcement action.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Insight</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">Theme</th>
+          <th class="col-mid">Interpretation</th>
+          <th class="col-wide">Why it matters</th>
+          <th>Practical takeaway</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Risk framing</td>
+          <td>FOUNDAYO's key risks are largely framed as known GLP-1 receptor agonist class risks rather than unexpected product-specific risks.</td>
+          <td>This supports the FDA review conclusion that routine labeling, boxed warning, and Medication Guide can communicate the major safety issues.</td>
+          <td>The safety narrative should emphasize class-consistent risk management, with clear patient counseling and monitoring rather than a REMS-based access control model.</td>
+        </tr>
+        <tr>
+          <td>Nonclinical uncertainty</td>
+          <td>Nonclinical studies did not identify off-target safety findings that would preclude approval, but residual uncertainty remains for reproductive risk and thyroid C-cell tumor relevance.</td>
+          <td>Orforglipron is not pharmacologically active in standard rodents/rabbits, limiting direct interpretation of some reproductive and carcinogenicity models.</td>
+          <td>Labeling is the main vehicle for communicating uncertainty, especially around pregnancy, reproductive risk, and thyroid C-cell tumor risk.</td>
+        </tr>
+        <tr>
+          <td>Postmarket evidence strategy</td>
+          <td>The PMR package is broad and long term, with emphasis on pediatric safety, pregnancy/lactation exposure, MTC surveillance, MACE/DILI, and gastric emptying risk.</td>
+          <td>These PMRs target areas where spontaneous adverse event reporting alone would not be sufficient to characterize risk.</td>
+          <td>Post-approval safety follow-up will be central to refining risk characterization over time.</td>
+        </tr>
+        <tr>
+          <td>Commercial use setting</td>
+          <td>Expected use is outpatient prescribing and pharmacy dispensing for patient self-administration.</td>
+          <td>The expected prescriber base is familiar with obesity, diabetes, GI, and GLP-1 related safety issues.</td>
+          <td>Safe use depends on practical outpatient workflows: patient selection, counseling, medication guide use, and monitoring for labeled risks.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Korean Translation</h2>
+
+    <h3>Nonclinical Pharmacology/Toxicology - Executive Summary / 비임상 약리·독성 요약</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">주제</th>
+          <th class="col-mid">결과</th>
+          <th class="col-wide">주요 내용</th>
+          <th>규제적 의미</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>전반적 비임상 안전성</td>
+          <td>Orforglipron의 비임상 안전성 프로파일은 여러 종과 모델에서 평가되었습니다.</td>
+          <td>In vitro 수용체 결합, 효능, 선택성 시험과 원숭이 및 humanized GLP-1 receptor rat의 in vivo 시험을 통해 표적 약리작용과 잠재적 비표적 독성을 특성화했습니다.</td>
+          <td>FDA 검토에서 승인을 배제할 정도의 과도한 약리작용 또는 비표적 안전성 우려는 확인되지 않았습니다.</td>
+        </tr>
+        <tr>
+          <td>주요 약리</td>
+          <td>Orforglipron은 사람 및 원숭이 GLP-1 수용체에 대한 강력하고 선택적인 소분자 작용제입니다.</td>
+          <td>Glucagon, GIP, GLP-2 수용체에서는 활성이 없었습니다. 경구 투여 시 cynomolgus monkey와 humanized GLP-1 receptor rat에서 음식 섭취와 체중을 용량 의존적으로 감소시켰고, peptide GLP-1 수용체 작용제와 유사한 효능을 보였습니다.</td>
+          <td>체중감량에 대한 의도된 GLP-1 수용체 작용제 기전을 뒷받침합니다.</td>
+        </tr>
+        <tr>
+          <td>중추 약력학 기여</td>
+          <td>혈액-뇌 장벽 통과는 제한적이고 지연되었으나, 관련 뇌 영역에서 중추 신호가 관찰되었습니다.</td>
+          <td>기전 연구에서 area postrema 등 혈액-뇌 장벽 보호가 상대적으로 약하고 음식 섭취 조절에 관여하는 뇌 영역에서 신경 신호가 유도되었습니다.</td>
+          <td>체중감소를 포함한 orforglipron의 약력학적 효과에 중추 기전이 기여할 수 있습니다.</td>
+        </tr>
+        <tr>
+          <td>원숭이 독성</td>
+          <td>주요 소견은 주로 GLP-1 수용체 지속 작용에 따른 과도한 약리 효과였습니다.</td>
+          <td>체중 및 음식 섭취 감소, 위 운동성 감소, 투여 초기 일시적 심혈관 영향이 관찰되었습니다. 임상 노출을 초과하는 혈장 노출은 원숭이에서 잘 견디지 못했습니다.</td>
+          <td>체중 영향은 용량 제한적이었고 지속적인 GLP-1 수용체 작용과 일치했습니다.</td>
+        </tr>
+        <tr>
+          <td>설치류/토끼 비표적 소견</td>
+          <td>Orforglipron은 wild-type 설치류 또는 토끼에서 약리학적으로 활성이지 않았습니다.</td>
+          <td>랫드에서 최대 권장 인체 용량의 8-19배 노출에서 빌리루빈 및 담즙산의 비유해성 최소 증가가 관찰되었으나 간손상을 시사하는 조직병리 또는 임상병리 변화는 없었습니다. 이 증가는 OATP1B1/OATP1B3 억제와 관련될 가능성이 제시되었습니다.</td>
+          <td>임상 개발 중 약물상호작용 가능성 검토가 필요함을 시사했습니다.</td>
+        </tr>
+        <tr>
+          <td>생식·발생 독성</td>
+          <td>원숭이에서 더 높은 임상 관련 노출에서의 배태자 평가는 음식 섭취와 체중에 대한 약리학적 영향으로 제한되었습니다.</td>
+          <td>토끼 배태자 발생시험에서는 최대 권장 인체 용량의 14배 노출에서 태자 및 태반 중량 감소와 기형이 관찰되었습니다. 표적 관련 생식 위험은 장기 지속 peptide GLP-1 수용체 작용제에서 관찰된 배태자 영향에 근거해 추론되었습니다.</td>
+          <td>잠재적 생식 위험과 잔여 불확실성은 라벨링에서 다루어져야 합니다.</td>
+        </tr>
+        <tr>
+          <td>유전독성 및 발암성</td>
+          <td>Orforglipron은 유전독성 및 비표적 발암성 시험에서 음성이었습니다.</td>
+          <td>랫드 평생시험 및 6개월 rasH2 transgenic mouse 시험에서 음성이었습니다. 그러나 장기 지속 peptide GLP-1 수용체 작용제는 설치류에서 갑상선 C세포 종양을 유발하며, orforglipron은 원숭이와 사람에서 기전, 효능, 연장된 반감기를 공유하므로 표적 관련 발암 위험을 peptide GLP-1 수용체 작용제와 구분할 수 없습니다.</td>
+          <td>생식 소견과 갑상선 C세포 종양의 사람 관련성은 불확실하지만, 잔여 불확실성을 제품 라벨링에서 다루도록 권고되었습니다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>주요 라벨 섹션</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">라벨 섹션</th>
+          <th class="col-mid">핵심 문구</th>
+          <th class="col-wide">주요 내용</th>
+          <th>실무적 의미</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="warning-title">박스 경고</span><br>갑상선 C세포 종양 위험</td>
+          <td>랫드와 마우스에서 약리학적으로 활성인 GLP-1 수용체 작용제 계열 제품에서 설치류 갑상선 C세포 종양이 관찰되었으며, 사람에서의 관련성은 확립되지 않았습니다.</td>
+          <td>Orforglipron은 랫드 또는 마우스에서 약리학적으로 활성이지 않았고 설치류에서 종양을 유발하지 않았습니다. FOUNDAYO는 갑상선 수질암(MTC) 개인/가족력 또는 MEN 2 환자에게 금기입니다.</td>
+          <td>MTC 가능 위험과 목 종괴, 삼킴곤란, 호흡곤란, 지속적 쉰 목소리 등 증상에 대해 상담해야 합니다. 혈청 칼시토닌 또는 갑상선 초음파의 정기 모니터링은 조기 MTC 발견 가치가 불확실합니다.</td>
+        </tr>
+        <tr>
+          <td>효능효과</td>
+          <td>FOUNDAYO는 저칼로리 식이 및 신체활동 증가와 병행하여 과잉 체중을 줄이고 장기 체중감량 유지를 위해 사용됩니다.</td>
+          <td>대상은 비만 성인 또는 최소 1개 이상의 체중 관련 동반질환이 있는 과체중 성인입니다.</td>
+          <td>식이 및 운동의 보조요법으로 사용하는 만성 체중관리 약제로 포지셔닝됩니다.</td>
+        </tr>
+        <tr>
+          <td>사용 제한</td>
+          <td>다른 GLP-1 수용체 작용제와의 병용은 권장되지 않습니다.</td>
+          <td>이 제한은 효능효과 섹션에 포함되어 있습니다.</td>
+          <td>GLP-1 수용체 작용제 중복 투여를 피해야 합니다.</td>
+        </tr>
+        <tr>
+          <td>금기</td>
+          <td>FOUNDAYO는 MTC/MEN 2 위험 병력 또는 중대한 과민반응 병력이 있는 환자에게 금기입니다.</td>
+          <td>금기에는 MTC 개인 또는 가족력, MEN 2, orforglipron 또는 첨가제에 대한 알려진 중대한 과민반응이 포함됩니다. GLP-1 수용체 작용제에서 아나필락시스와 혈관부종 등 중대한 과민반응이 보고되었습니다.</td>
+          <td>사용 전 MTC/MEN 2 병력 및 중대한 과민반응 병력을 확인해야 합니다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>경고 및 주의사항</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">섹션</th>
+          <th class="col-mid">위험</th>
+          <th class="col-wide">라벨 요약</th>
+          <th>권고 조치</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5.1</td>
+          <td>갑상선 C세포 종양 위험</td>
+          <td>GLP-1 수용체 의존적 설치류 갑상선 C세포 종양의 사람 관련성은 확립되지 않았습니다. Liraglutide에서 시판 후 MTC 보고가 있었으나 인과관계를 입증하거나 배제하기에는 불충분합니다.</td>
+          <td>MTC 개인/가족력 또는 MEN 2 환자에게 사용하지 않습니다. 갑상선 종양 증상을 상담하고, 칼시토닌 상승 또는 갑상선 결절이 확인되면 추가 평가합니다.</td>
+        </tr>
+        <tr>
+          <td>5.2</td>
+          <td>급성 췌장염</td>
+          <td>FOUNDAYO 투여 환자에서 급성 췌장염이 보고되었습니다. GLP-1 수용체 작용제에서는 치명적 및 비치명적 출혈성/괴사성 췌장염이 관찰되었습니다.</td>
+          <td>지속적 또는 중증 복통, 등으로 뻗치는 통증, 구역/구토 동반 여부를 관찰합니다. 췌장염이 의심되면 FOUNDAYO를 중단하고 적절히 관리합니다.</td>
+        </tr>
+        <tr>
+          <td>5.3</td>
+          <td>중증 위장관 이상반응</td>
+          <td>FOUNDAYO 사용은 때때로 중증인 위장관 이상반응과 관련되었습니다. 임상시험에서 중증 위장관 이상반응은 위약보다 orforglipron에서 더 자주 보고되었습니다.</td>
+          <td>중증 위마비 환자에게 FOUNDAYO는 권장되지 않습니다.</td>
+        </tr>
+        <tr>
+          <td>5.4</td>
+          <td>체액 고갈로 인한 급성 신손상</td>
+          <td>GLP-1 수용체 작용제 또는 FOUNDAYO 투여 환자에서 혈액투석이 필요한 경우를 포함한 급성 신손상이 보고되었고, 대부분은 구역, 구토, 설사 등 탈수를 유발하는 위장관 이상반응과 관련되었습니다.</td>
+          <td>특히 투여 시작 및 용량 증량 중 체액 고갈을 초래할 수 있는 이상반응이 있는 환자에서 신기능을 모니터링합니다.</td>
+        </tr>
+        <tr>
+          <td>5.5</td>
+          <td>저혈당</td>
+          <td>FOUNDAYO는 혈당을 낮추며 저혈당을 유발할 수 있습니다. 인슐린 또는 설포닐우레아 등 인슐린 분비촉진제와 병용 시 위험이 증가합니다.</td>
+          <td>저혈당 위험과 증상을 교육합니다. 당뇨병 환자에서는 혈당을 모니터링하고 인슐린 또는 설포닐우레아/분비촉진제 용량 감소를 고려합니다.</td>
+        </tr>
+        <tr>
+          <td>5.6</td>
+          <td>과민반응</td>
+          <td>GLP-1 수용체 작용제에서 아나필락시스와 혈관부종을 포함한 중대한 과민반응이 보고되었습니다.</td>
+          <td>과민반응 발생 시 즉시 의학적 도움을 받고 FOUNDAYO를 중단합니다. 다른 GLP-1 수용체 작용제에 아나필락시스 또는 혈관부종 병력이 있는 경우 주의합니다.</td>
+        </tr>
+        <tr>
+          <td>5.7</td>
+          <td>제2형 당뇨병 환자의 당뇨망막병증 합병증</td>
+          <td>혈당 조절이 빠르게 개선될 때 당뇨망막병증의 일시적 악화가 보고되었습니다. FOUNDAYO는 급성 치료가 필요한 당뇨망막병증 및/또는 황반부종 환자에서 연구되지 않았습니다.</td>
+          <td>당뇨망막병증 병력이 있는 환자에서는 진행 여부를 모니터링합니다.</td>
+        </tr>
+        <tr>
+          <td>5.8</td>
+          <td>급성 담낭질환</td>
+          <td>FOUNDAYO 및 GLP-1 수용체 작용제 치료는 급성 담낭질환 증가와 관련됩니다. 담낭 사건은 체중감량과 관련되었습니다.</td>
+          <td>담낭염이 의심되면 담낭 진단검사와 적절한 임상 추적관찰을 시행합니다.</td>
+        </tr>
+        <tr>
+          <td>5.9</td>
+          <td>전신마취 또는 깊은 진정 중 폐 흡인</td>
+          <td>FOUNDAYO는 위 배출을 지연시킵니다. GLP-1 수용체 작용제를 투여받는 환자에서 금식 지침을 준수했음에도 잔류 위 내용물이 있었고, 선택적 수술/시술 중 폐 흡인이 드물게 시판 후 보고되었습니다.</td>
+          <td>FOUNDAYO 복용 중 예정된 수술 또는 시술이 있으면 의료진에게 알리도록 환자에게 안내합니다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Risk Assessment &amp; Safe-Use Conditions / 위험 평가 및 안전사용 조건</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">주제</th>
+          <th class="col-mid">평가</th>
+          <th class="col-wide">주요 내용</th>
+          <th>위험관리 결론</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>3상 안전성 데이터베이스</td>
+          <td>ATTAIN-1 및 ATTAIN-2에서 안전성이 평가되었습니다.</td>
+          <td>통합 안전성 집단은 orforglipron 6 mg 1051명, 12 mg 1055명, 36 mg 1049명, 위약 1576명이었습니다. 이상반응으로 인한 중단은 각각 6%, 9%, 10%, 3%였습니다.</td>
+          <td>흔한 이상반응은 GLP-1 수용체 작용제 계열에서 예상되는 내약성 이슈와 일관되며 라벨링으로 모니터링 가능합니다.</td>
+        </tr>
+        <tr>
+          <td>흔한 이상반응</td>
+          <td>주요 사건은 주로 위장관 또는 내약성 관련 이상반응이었습니다.</td>
+          <td>흔한 이상반응은 구역, 변비, 설사, 구토, 소화불량, 복통, 두통, 복부팽만, 피로, 트림, 위식도역류질환, 고창, 탈모 등이었습니다.</td>
+          <td>라벨링 및 Medication Guide를 통해 위험과 관리 고려사항이 전달될 것으로 보았습니다.</td>
+        </tr>
+        <tr>
+          <td>소분자 GLP-1 맥락 및 DILI</td>
+          <td>Orforglipron은 체중감량 적응증의 첫 nonpeptide small-molecule GLP-1 수용체 작용제가 될 것으로 평가되었습니다.</td>
+          <td>FDA는 초기 임상에서 잠재적 DILI 사건으로 소분자 GLP-1 개발 프로그램 4건이 중단된 뒤 계열 내 간독성 우려가 있었다고 설명했습니다. ATTAIN-1, ATTAIN-2, ATTAIN-J에 대한 FDA 평가에서는 orforglipron과 관련된 특이체질성 간손상 위험 증가의 실질적 근거가 확인되지 않았습니다.</td>
+          <td>DDLO는 ACHIEVE-4를 완료하고 MACE 및 DILI 관련 추가 안전성 자료를 제출하는 PMR을 권고했습니다.</td>
+        </tr>
+        <tr>
+          <td>중대한 위험</td>
+          <td>중대한 위험은 알려진 GLP-1 수용체 작용제 위험과 일관됩니다.</td>
+          <td>위험에는 갑상선 C세포 종양, 급성 췌장염, 중증 위장관 반응, 체액 고갈로 인한 급성 신손상, 저혈당, 과민반응, 제2형 당뇨병 환자의 당뇨망막병증 합병증, 급성 담낭질환, 전신마취 또는 깊은 진정 중 폐 흡인이 포함됩니다.</td>
+          <td>갑상선 C세포 종양 위험은 박스 경고, 경고 및 주의사항, Medication Guide로 전달됩니다. 기타 중대한 위험은 경고 및 주의사항과 Medication Guide로 전달됩니다.</td>
+        </tr>
+        <tr>
+          <td>종합 안전사용 결론</td>
+          <td>통합 3상 분석에서 우려되는 새로운 안전성 신호는 확인되지 않았습니다.</td>
+          <td>임상 검토자는 안전성 프로파일이 승인된 peptide GLP-1 수용체 작용제와 유사하고, 흔한 이상반응은 모니터링 가능하다고 결론내렸습니다.</td>
+          <td>위험은 라벨링 및 Medication Guide로 완화 가능하며, DRM과 DDLO는 REMS가 필요하지 않다고 판단했습니다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Expected Postmarket Use / 예상 시판 후 사용</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">항목</th>
+          <th class="col-mid">예상 사용 환경/사용자</th>
+          <th class="col-wide">주요 내용</th>
+          <th>의미</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>진료 환경</td>
+          <td>외래 사용</td>
+          <td>Orforglipron은 외래 환경에서 처방되고 외래 약국에서 조제되어 환자가 자가투여할 것으로 예상됩니다.</td>
+          <td>위험 정보 전달은 일반적인 외래 처방 및 조제 흐름 안에서 작동해야 합니다.</td>
+        </tr>
+        <tr>
+          <td>예상 처방자</td>
+          <td>일차진료 제공자, 내분비전문의, 소화기전문의</td>
+          <td>예상 처방자는 내과 의사, 전문간호사, physician assistant, 내분비전문의, 소화기전문의 등을 포함합니다.</td>
+          <td>이 처방자들은 orforglipron 및 다른 체중감량 치료제와 관련된 중대한 이상반응 관리 경험이 있을 것으로 기대됩니다.</td>
+        </tr>
+        <tr>
+          <td>안전사용 조건</td>
+          <td>승인 라벨링 및 Medication Guide로 관리</td>
+          <td>현재까지 orforglipron에서 보고된 중대한 위험은 예상 처방자 집단에 새롭거나 이례적인 위험은 아닌 것으로 평가되었습니다.</td>
+          <td>FDA 검토는 Medication Guide를 포함한 라벨링이 예상 시판 후 환경에서 안전사용 조건을 보장하는 데 충분하다고 결론냈습니다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>PMR/PMC 요약</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">ID</th>
+          <th class="col-small">유형</th>
+          <th class="col-mid">목적</th>
+          <th class="col-wide">요구사항</th>
+          <th>주요 일정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>4977-1</td>
+          <td>FDCA 505B(a) 소아 PMR</td>
+          <td>12세 이상 18세 미만 비만 청소년에서 안전성 및 유효성 평가.</td>
+          <td>진행 중인 72주 무작위배정, 이중눈가림, 위약대조 연구 J4M-MC-PW01 (ADVANCE-ATTAIN-ADOLESCENTS) 완료.</td>
+          <td>Study completion: 2028.03; Final report: 2028.12.</td>
+        </tr>
+        <tr>
+          <td>4977-2</td>
+          <td>FDCA 505B(a) 소아 PMR</td>
+          <td>6세 이상 12세 미만 비만 소아에서 PK, 안전성 및 유효성 평가.</td>
+          <td>84주 무작위배정, 이중눈가림, 위약대조 연구 J4M-MC-PW03 수행.</td>
+          <td>Draft protocol: 2027.10; Final protocol: 2028.01; Study completion: 2031.03; Final report: 2032.02.</td>
+        </tr>
+        <tr>
+          <td>4977-3</td>
+          <td>505(o) PMR</td>
+          <td>12세 미만부터 체중감량 치료를 받는 소아 비만 환자의 장기 안전성.</td>
+          <td>소아 비만 disease-based registry를 구축하고 최소 10년 registry-based cohort study를 수행하여 성장/발달, 이상반응, 비만 관련 동반질환 평가.</td>
+          <td>Draft protocol: 2027.04; Final protocol: 2028.04; Interim: 2029.04-2037.04; Study completion: 2038.04; Final report: 2039.04.</td>
+        </tr>
+        <tr>
+          <td>4977-4</td>
+          <td>505(o) PMR</td>
+          <td>체중감량 목적으로 orforglipron에 임신 중 노출된 경우의 임신 결과 평가.</td>
+          <td>전향적 pregnancy exposure registry, 가능하면 disease-based multi-product registry를 통해 노출군과 비노출군 비교.</td>
+          <td>Draft protocol: 2026.10; Final protocol: 2027.10; Interim: 2028.06, 2030.06, 2032.06, 2034.06, 2036.06; Study completion: 2037.06; Final report: 2038.06.</td>
+        </tr>
+        <tr>
+          <td>4977-5</td>
+          <td>505(o) PMR</td>
+          <td>registry와 다른 설계로 임신 및 영아 결과 추가 평가.</td>
+          <td>Claims 또는 EMR 기반 cohort study 등으로 노출군과 비노출군을 비교하는 추가 임신 연구 수행.</td>
+          <td>Draft protocol: 2027.02; Final protocol: 2028.02; Interim: 2030.09, 2032.09; Study completion: 2034.09; Final report: 2035.09.</td>
+        </tr>
+        <tr>
+          <td>4977-6</td>
+          <td>505(o) PMR</td>
+          <td>미국 내 갑상선 수질암 연간 발생률 모니터링 및 시판 후 증가 여부 평가.</td>
+          <td>최소 15년 duration의 MTC registry-based case series를 수행하고 비만/과체중 치료 목적 orforglipron 사용력 특성화.</td>
+          <td>Draft protocol: 2026.10; Final protocol: 2027.04; Interim: 2028.05-2042.05; Study completion: 2042.08; Final report: 2043.08.</td>
+        </tr>
+        <tr>
+          <td>4977-7</td>
+          <td>505(o) PMR</td>
+          <td>MACE 및 잠재적 약물유발 간손상(DILI)에 대한 추가 안전성 자료 확보.</td>
+          <td>진행 중인 무작위배정, 공개, 활성대조 시험 J2A-MC-GZGS (ACHIEVE-4)를 완료하고 adjudicated MACE 및 DILI 평가 제출.</td>
+          <td>Trial completion: 2026.04; Final report: 2026.07.</td>
+        </tr>
+        <tr>
+          <td>4977-8</td>
+          <td>505(o) PMR</td>
+          <td>폐 흡인 위험과 관련된 잔류 위 내용물 및 위 배출 지연 평가.</td>
+          <td>초음파를 이용한 임상약리시험으로 orforglipron 일시 중단 및 금식 시간이 잔류 위 내용물에 미치는 영향 평가.</td>
+          <td>Draft protocol: 2027.03; Final protocol: 2027.09; Trial completion: 2028.12; Final report: 2029.03.</td>
+        </tr>
+        <tr>
+          <td>4977-9</td>
+          <td>505(o) PMR</td>
+          <td>수유 중 orforglipron 노출 평가.</td>
+          <td>Orforglipron을 투여받은 수유부에서 validated assay로 모유 내 약물 농도를 평가하는 milk-only lactation study 수행.</td>
+          <td>Draft protocol: 2026.12; Final protocol: 2027.06; Study completion: 2028.06; Final report: 2029.06.</td>
+        </tr>
+        <tr>
+          <td>PMC note</td>
+          <td>시판 후 보고</td>
+          <td>Postmarketing commitments 또는 required studies/trials의 상태에 대한 연례보고.</td>
+          <td>Approval letter는 FDCA 506B(a)(1) 및 21 CFR 314.81(b)(2)(vii)에 따른 연례보고서가 505(o)(3)(E)(ii)의 정기 보고 요건을 충족할 수 있다고 설명합니다.</td>
+          <td>연례 상태 보고 필요. 505(o) required studies/trials의 연례보고서를 기한 내 제출하지 않으면 enforcement action으로 이어질 수 있습니다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Insight 번역</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-small">주제</th>
+          <th class="col-mid">해석</th>
+          <th class="col-wide">중요성</th>
+          <th>실무적 시사점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>위험 프레이밍</td>
+          <td>FOUNDAYO의 주요 위험은 예상하지 못한 제품 고유 위험이라기보다 알려진 GLP-1 수용체 작용제 계열 위험으로 주로 정리됩니다.</td>
+          <td>이는 주요 안전성 이슈가 일반 라벨링, 박스 경고, Medication Guide를 통해 전달될 수 있다는 FDA 검토 결론을 뒷받침합니다.</td>
+          <td>안전성 서술은 REMS 기반 접근 제한보다 명확한 환자 상담과 모니터링을 통한 계열 일관적 위험관리에 초점을 두는 것이 적절합니다.</td>
+        </tr>
+        <tr>
+          <td>비임상 불확실성</td>
+          <td>비임상 연구에서 승인을 배제할 정도의 비표적 안전성 소견은 확인되지 않았지만, 생식 위험과 갑상선 C세포 종양의 사람 관련성에는 잔여 불확실성이 있습니다.</td>
+          <td>Orforglipron은 일반 설치류/토끼에서 약리학적으로 활성이지 않아 일부 생식 및 발암성 모델의 직접 해석에 한계가 있습니다.</td>
+          <td>임신, 생식 위험, 갑상선 C세포 종양 위험과 관련한 불확실성은 라벨링을 통해 전달하는 것이 핵심입니다.</td>
+        </tr>
+        <tr>
+          <td>시판 후 근거 전략</td>
+          <td>PMR 패키지는 범위가 넓고 장기적이며, 소아 안전성, 임신/수유 노출, MTC 감시, MACE/DILI, 위 배출 위험에 초점을 둡니다.</td>
+          <td>이 PMR들은 자발적 이상사례 보고만으로는 위험 특성화가 충분하지 않은 영역을 겨냥합니다.</td>
+          <td>승인 후 안전성 추적은 시간이 지나며 위험 특성을 더 정교하게 만드는 핵심 수단입니다.</td>
+        </tr>
+        <tr>
+          <td>상업적 사용 환경</td>
+          <td>예상 사용은 외래 처방, 외래 약국 조제, 환자 자가투여입니다.</td>
+          <td>예상 처방자 집단은 비만, 당뇨, 위장관, GLP-1 관련 안전성 이슈에 익숙한 의료진입니다.</td>
+          <td>안전사용은 환자 선정, 상담, Medication Guide 활용, 라벨상 위험 모니터링 같은 실제 외래 업무 흐름에 달려 있습니다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="refs">
+      <strong>References</strong><br>
+      1. FDA-approved Prescribing Information: C:/Users/sjheo/Downloads/220934Orig1s000Lbl.pdf. Label sections referenced: Boxed Warning; Section 1 Indications and Usage; Section 4 Contraindications; Section 5 Warnings and Precautions.<br>
+      2. FDA Approval Letter: C:/Users/sjheo/Downloads/220934Orig1s000Approv.pdf. Postmarketing requirements referenced: pediatric PMRs 4977-1 and 4977-2; 505(o) PMRs 4977-3 through 4977-9; annual postmarketing reporting language.<br>
+      3. FDA Risk Assessment and Risk Mitigation Review: C:/Users/sjheo/Downloads/220934Orig1s000RiskR.pdf. Sections referenced: Risk Assessment &amp; Safe-Use Conditions; Expected Postmarket Use; Discussion of the Need for a REMS.<br>
+      4. FDA Multidisciplinary Review and Evaluation: C:/Users/sjheo/Downloads/220934Orig1s000MultidisciplineR.pdf. Section referenced: 5. Nonclinical Pharmacology/Toxicology, 5.1 Executive Summary.
+    </div>
+  </main>
+</body>
+</html>
